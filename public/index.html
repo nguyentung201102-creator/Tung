@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>License Manager - By TungNguyen</title>
+    <style>
+        /* --- 🌟 HỆ THỐNG PHONG CÁCH PRESTIGE UI --- */
+        :root {
+            --bg-body: #0f172a;        /* Nền tối sâu thẳm (Slate 900) */
+            --bg-card: #1e293b;        /* Nền khối nội dung (Slate 800) */
+            --primary: #3b82f6;        /* Xanh công nghệ */
+            --primary-hover: #2563eb;
+            --success: #10b981;        /* Xanh lá Mint hiện đại */
+            --success-hover: #059669;
+            --text-main: #f8fafc;      /* Chữ trắng sáng */
+            --text-muted: #94a3b8;     /* Chữ xám mờ */
+            --border-color: #334155;   /* Viền mỏng tối */
+            --radius-lg: 12px;
+            --radius-sm: 6px;
+            --shadow-glow: 0 0 20px rgba(59, 130, 246, 0.15);
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- 📦 KHUNG CHỨA CHÍNH --- */
+        .container {
+            width: 100%;
+            max-width: 550px; 
+            background-color: var(--bg-card);
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        /* --- 🔑 THANH TIÊU ĐỀ ĐÃ ĐỔI TÊN --- */
+        .header {
+            background: linear-gradient(135deg, #1d4ed8, #3b82f6); 
+            color: white;
+            padding: 24px;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .content {
+            padding: 32px;
+        }
+
+        /* --- 🚪 PANEL ĐẦU TRANG & NÚT ĐĂNG XUẤT --- */
+        .top-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .panel-title {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .btn-logout {
+            color: #ef4444; 
+            font-size: 13px; 
+            font-weight: 600; 
+            text-decoration: none; 
+            border: 1px solid rgba(239, 68, 68, 0.2); 
+            padding: 6px 14px; 
+            border-radius: var(--radius-sm); 
+            background-color: rgba(239, 68, 68, 0.05);
+            transition: var(--transition);
+        }
+        .btn-logout:hover {
+            background-color: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+
+        /* --- 📝 Ô FORM CHỌN THỜI HẠN --- */
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .select-wrapper {
+            position: relative;
+        }
+
+        select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            color: var(--text-main);
+            background-color: #0f172a;
+            cursor: pointer;
+            outline: none;
+            transition: var(--transition);
+            appearance: none; 
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 16px;
+        }
+
+        select:focus {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* --- 🟩 NÚT TẠO KEY --- */
+        .btn-generate {
+            width: 100%;
+            background-color: var(--success);
+            color: #0f172a;
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+        }
+
+        .btn-generate:hover {
+            background-color: var(--success-hover);
+            color: white;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* --- 🏁 KHU VỰC HIỂN THỊ KẾT QUẢ --- */
+        .result-section {
+            margin-top: 32px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .result-header h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Container bọc ô hiển thị key và nút copy */
+        .key-box-container {
+            display: flex;
+            gap: 8px;
+        }
+
+        .key-display {
+            flex: 1;
+            background-color: #0f172a;
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: var(--radius-sm);
+            color: var(--text-muted); 
+            font-size: 15px;
+            font-weight: 600;
+            font-family: 'Consolas', monospace; 
+            text-align: left;
+            transition: var(--transition);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Khi kích hoạt key thành công */
+        .key-display.active {
+            background-color: rgba(59, 130, 246, 0.05);
+            border-color: var(--primary);
+            color: #60a5fa;
+            box-shadow: var(--shadow-glow);
+        }
+
+        /* Nút Copy nhanh mã key */
+        .btn-copy {
+            background-color: #334155;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0 16px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-copy:hover {
+            background-color: #475569;
+            border-color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">🔑 By TungNguyen</div>
+        
+        <div class="content">
+            <div class="top-panel">
+                <div class="panel-title">Hệ thống điều khiển</div>
+                <a href="/logout" class="btn-logout">🚪 Đăng xuất</a>
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Cấu hình thời gian giới hạn</label>
+                <div class="select-wrapper">
+                    <select id="duration">
+                        <option value="1">Cấp phép: 1 giờ</option>
+                        <option value="24">Cấp phép: 1 ngày</option>
+                        <option value="168">Cấp phép: 7 ngày</option>
+                        <option value="720">Cấp phép: 30 ngày</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-generate" id="btnGenerate">Khởi tạo Token Key</button>
+
+            <div class="result-section">
+                <div class="result-header">
+                    <h3>Dữ liệu đầu ra</h3>
+                </div>
+                <div class="key-box-container">
+                    <div class="key-display" id="keyResult">Chưa khởi tạo cấu trúc key</div>
+                    <button class="btn-copy" id="btnCopy">Copy</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const btnGenerate = document.getElementById('btnGenerate');
+        const keyResult = document.getElementById('keyResult');
+        const btnCopy = document.getElementById('btnCopy');
+
+        btnGenerate.addEventListener('click', async () => {
+            const duration = document.getElementById('duration').value;
+            
+            keyResult.innerText = "Đang đồng bộ cấu trúc...";
+            keyResult.classList.remove('active');
+            keyResult.style.color = "var(--text-muted)";
+
+            try {
+                const response = await fetch('/api/generate-key', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ duration: duration })
+                });
+                
+                const data = await response.json();
+                
+                if(data.success) {
+                    keyResult.innerText = data.key;
+                    keyResult.classList.add('active'); 
+                } else {
+                    keyResult.innerText = data.message || "Lỗi đồng bộ phân quyền!";
+                    keyResult.style.color = "#ef4444";
+                }
+            } catch (error) {
+                keyResult.innerText = "Mất kết nối tới trung tâm!";
+                keyResult.style.color = "#ef4444";
+            }
+        });
+
+        // Xử lý sự kiện nút Copy nhanh
+        btnCopy.addEventListener('click', () => {
+            const currentKey = keyResult.innerText;
+            if (currentKey && currentKey !== "Chưa khởi tạo cấu trúc key" && currentKey !== "Đang đồng bộ cấu trúc..." && currentKey !== "Mất kết nối tới trung tâm!") {
+                navigator.clipboard.writeText(currentKey);
+                const originalText = btnCopy.innerText;
+                btnCopy.innerText = "Copied!";
+                btnCopy.style.backgroundColor = "var(--success)";
+                btnCopy.style.color = "#0f172a";
+                
+                setTimeout(() => {
+                    btnCopy.innerText = originalText;
+                    btnCopy.style.backgroundColor = "#334155";
+                    btnCopy.style.color = "var(--text-main)";
+                }, 1500);
+            }
+        });
+    </script>
+</body>
+</html>

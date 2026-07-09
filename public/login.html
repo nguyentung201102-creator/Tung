@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng Nhập Quản Trị</title>
+    <style>
+        :root {
+            --bg-body: #f3f4f6;
+            --bg-card: #ffffff;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+            --radius: 8px;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--bg-card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+        .login-header {
+            background: linear-gradient(135deg, #3b82f6, var(--primary));
+            color: white;
+            padding: 24px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+        .login-body { padding: 28px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: bold; color: var(--text-muted); }
+        .form-group input {
+            width: 100%; padding: 12px; border: 1px solid var(--border-color);
+            border-radius: var(--radius); font-size: 15px; outline: none;
+        }
+        .form-group input:focus { border-color: var(--primary); }
+        .btn-login {
+            width: 100%; background-color: var(--primary); color: white; border: none;
+            padding: 12px; font-size: 16px; font-weight: bold; border-radius: var(--radius);
+            cursor: pointer; transition: all 0.2s;
+        }
+        .btn-login:hover { background-color: var(--primary-hover); }
+        #errorMsg { color: #ef4444; font-size: 14px; margin-top: 12px; text-align: center; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="login-card">
+        <div class="login-header">🔐 Đăng Nhập Hệ Thống</div>
+        <div class="login-body">
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Tài khoản</label>
+                    <input type="text" id="username" placeholder="Nhập tài khoản..." required>
+                </div>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="password" placeholder="Nhập mật khẩu..." required>
+                </div>
+                <button type="submit" class="btn-login">Đăng Nhập</button>
+            </form>
+            <div id="errorMsg"></div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    window.location.href = '/'; // Đăng nhập đúng thì chuyển hướng sang trang tạo key
+                } else {
+                    errorMsg.innerText = data.message;
+                }
+            } catch (error) {
+                errorMsg.innerText = "Lỗi kết nối server!";
+            }
+        });
+    </script>
+</body>
+</html>
